@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "TbbTFv9Vyak=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\frysky\\.nuget\\packages\\unifiedautomation.uabase\\3.4.0\\unifiedautomation.uabase.3.4.0.nupkg.sha512",
+    "C:\\Users\\frysky\\.nuget\\packages\\unifiedautomation.uabase.windows\\3.4.0\\unifiedautomation.uabase.windows.3.4.0.nupkg.sha512",
+    "C:\\Users\\frysky\\.nuget\\packages\\unifiedautomation.uaserver\\3.4.0\\unifiedautomation.uaserver.3.4.0.nupkg.sha512"
+  ],
+  "logs": []
+}

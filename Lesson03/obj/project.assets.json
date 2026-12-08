@@ -1,0 +1,196 @@
+{
+  "version": 4,
+  "targets": {
+    "net48": {
+      "UnifiedAutomation.UaBase/3.4.0": {
+        "type": "package",
+        "compile": {
+          "lib/net48/UnifiedAutomation.UaBase.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net48/UnifiedAutomation.UaBase.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "UnifiedAutomation.UaBase.Windows/3.4.0": {
+        "type": "package",
+        "dependencies": {
+          "UnifiedAutomation.UaBase": "3.4.0"
+        },
+        "compile": {
+          "lib/net48/UnifiedAutomation.UaBase.Windows.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net48/UnifiedAutomation.UaBase.Windows.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "UnifiedAutomation.UaServer/3.4.0": {
+        "type": "package",
+        "dependencies": {
+          "UnifiedAutomation.UaBase": "3.4.0"
+        },
+        "compile": {
+          "lib/net48/UnifiedAutomation.UaServer.dll": {}
+        },
+        "runtime": {
+          "lib/net48/UnifiedAutomation.UaServer.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "UnifiedAutomation.UaBase/3.4.0": {
+      "sha512": "nI85iHLU8BDcYRUbCmp2yKPTeZRYACH7PBiGrJbiiPUrOVvlgrvR1eDk+zGYS8jbMT5R/5+pnTx0DD97j8Vi5w==",
+      "type": "package",
+      "path": "unifiedautomation.uabase/3.4.0",
+      "files": [
+        ".nupkg.metadata",
+        "images/unified_eval.png",
+        "lib/net35/UnifiedAutomation.UaBase.dll",
+        "lib/net35/UnifiedAutomation.UaBase.xml",
+        "lib/net40/UnifiedAutomation.UaBase.dll",
+        "lib/net40/UnifiedAutomation.UaBase.xml",
+        "lib/net45/UnifiedAutomation.UaBase.dll",
+        "lib/net45/UnifiedAutomation.UaBase.xml",
+        "lib/net48/UnifiedAutomation.UaBase.dll",
+        "lib/net48/UnifiedAutomation.UaBase.xml",
+        "lib/net6.0/UnifiedAutomation.UaBase.dll",
+        "lib/net6.0/UnifiedAutomation.UaBase.xml",
+        "lib/netstandard2.0/UnifiedAutomation.UaBase.dll",
+        "lib/netstandard2.0/UnifiedAutomation.UaBase.xml",
+        "lib/netstandard2.1/UnifiedAutomation.UaBase.dll",
+        "lib/netstandard2.1/UnifiedAutomation.UaBase.xml",
+        "license/UnifiedAutomation_Software_License_Agreement.txt",
+        "unifiedautomation.uabase.3.4.0.nupkg.sha512",
+        "unifiedautomation.uabase.nuspec"
+      ]
+    },
+    "UnifiedAutomation.UaBase.Windows/3.4.0": {
+      "sha512": "5pu1POjMoCtF0Sgh+Bz6pfxE7XNIeMe2V7yreqoE7Z5TQUrUQ1vBLGC0y5oe96c2VNfnhmlafmm8RCBcog+DdQ==",
+      "type": "package",
+      "path": "unifiedautomation.uabase.windows/3.4.0",
+      "files": [
+        ".nupkg.metadata",
+        "bin/Opc.Ua.CertificateGenerator.exe",
+        "images/unified_eval.png",
+        "lib/net35/UnifiedAutomation.UaBase.Windows.dll",
+        "lib/net35/UnifiedAutomation.UaBase.Windows.xml",
+        "lib/net40/UnifiedAutomation.UaBase.Windows.dll",
+        "lib/net40/UnifiedAutomation.UaBase.Windows.xml",
+        "lib/net45/UnifiedAutomation.UaBase.Windows.dll",
+        "lib/net45/UnifiedAutomation.UaBase.Windows.xml",
+        "lib/net48/UnifiedAutomation.UaBase.Windows.dll",
+        "lib/net48/UnifiedAutomation.UaBase.Windows.xml",
+        "lib/net6.0/UnifiedAutomation.UaBase.Windows.dll",
+        "lib/net6.0/UnifiedAutomation.UaBase.Windows.xml",
+        "license/UnifiedAutomation_Software_License_Agreement.txt",
+        "unifiedautomation.uabase.windows.3.4.0.nupkg.sha512",
+        "unifiedautomation.uabase.windows.nuspec"
+      ]
+    },
+    "UnifiedAutomation.UaServer/3.4.0": {
+      "sha512": "DKw/H0VTv0ahloTQTVu0sJRiFh4YS8MGjwoea7AD9jg7Ai16+cCgSnQNz1TuPDDNzIf99RoauEelfQIdenmciQ==",
+      "type": "package",
+      "path": "unifiedautomation.uaserver/3.4.0",
+      "files": [
+        ".nupkg.metadata",
+        "images/unified_eval.png",
+        "lib/net35/UnifiedAutomation.UaServer.dll",
+        "lib/net35/UnifiedAutomation.UaServer.xml",
+        "lib/net40/UnifiedAutomation.UaServer.dll",
+        "lib/net40/UnifiedAutomation.UaServer.xml",
+        "lib/net45/UnifiedAutomation.UaServer.dll",
+        "lib/net45/UnifiedAutomation.UaServer.xml",
+        "lib/net48/UnifiedAutomation.UaServer.dll",
+        "lib/net6.0/UnifiedAutomation.UaServer.dll",
+        "lib/net6.0/UnifiedAutomation.UaServer.xml",
+        "lib/netstandard2.0/UnifiedAutomation.UaServer.dll",
+        "lib/netstandard2.0/UnifiedAutomation.UaServer.xml",
+        "lib/netstandard2.1/UnifiedAutomation.UaServer.dll",
+        "lib/netstandard2.1/UnifiedAutomation.UaServer.xml",
+        "license/UnifiedAutomation_Software_License_Agreement.txt",
+        "unifiedautomation.uaserver.3.4.0.nupkg.sha512",
+        "unifiedautomation.uaserver.nuspec"
+      ]
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net48": [
+      "UnifiedAutomation.UaBase >= 3.4.0",
+      "UnifiedAutomation.UaBase.Windows >= 3.4.0",
+      "UnifiedAutomation.UaServer >= 3.4.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\frysky\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj",
+      "projectName": "ServerLesson03",
+      "projectPath": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj",
+      "packagesPath": "C:\\Users\\frysky\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\frysky\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net48"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "D:\\UnifiedAutomation\\UaSdkNetBundleEval\\NuGetPackages": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "projectReferences": {}
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "11.0.100"
+    },
+    "frameworks": {
+      "net48": {
+        "framework": "net48",
+        "targetAlias": "net48",
+        "dependencies": {
+          "UnifiedAutomation.UaBase": {
+            "target": "Package",
+            "version": "[3.4.0, )"
+          },
+          "UnifiedAutomation.UaBase.Windows": {
+            "target": "Package",
+            "version": "[3.4.0, )"
+          },
+          "UnifiedAutomation.UaServer": {
+            "target": "Package",
+            "version": "[3.4.0, )"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

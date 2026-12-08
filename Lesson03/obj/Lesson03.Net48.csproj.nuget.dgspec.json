@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj",
+        "projectName": "ServerLesson03",
+        "projectPath": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\Lesson03.Net48.csproj",
+        "packagesPath": "C:\\Users\\frysky\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\frysky\\KFU\\Системы сбора данных и управления\\ElevatorOPC\\Lesson03\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\frysky\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "D:\\UnifiedAutomation\\UaSdkNetBundleEval\\NuGetPackages": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "framework": "net48",
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "dependencies": {
+            "UnifiedAutomation.UaBase": {
+              "target": "Package",
+              "version": "[3.4.0, )"
+            },
+            "UnifiedAutomation.UaBase.Windows": {
+              "target": "Package",
+              "version": "[3.4.0, )"
+            },
+            "UnifiedAutomation.UaServer": {
+              "target": "Package",
+              "version": "[3.4.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

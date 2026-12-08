@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UnderlyingSystem.Configuration
+  xmlns="http://yourcompany.com/underlyingsystem"
+  xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+
+  <!-- КАБИНА -->
+  <Controllers>
+    <Name>Cabin</Name>
+    <Type>1</Type>
+    <Properties>
+      <Name>CurrentFloor</Name>
+      <DataType>i=6</DataType>
+      <Value>1</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>TargetFloor</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>Direction</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+  </Controllers>
+
+  <!-- ДВЕРИ -->
+  <Controllers>
+    <Name>Door</Name>
+    <Type>2</Type>
+    <Properties>
+      <Name>IsOpen</Name>
+      <DataType>i=1</DataType>
+      <Value>false</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>DoorTimer</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+  </Controllers>
+
+  <!-- КНОПКА ВЫЗОВА НА ЭТАЖАХ (1..10) -->
+  <Controllers>
+    <Name>HallButton</Name>
+    <Type>3</Type>
+    <Properties>
+      <Name>Floor</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>LastPressed</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>QueueCount</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+  </Controllers>
+
+  <!-- КНОПКА ВЫБОРА ЭТАЖА В КАБИНЕ (1..10) -->
+  <Controllers>
+    <Name>CabinButton</Name>
+    <Type>3</Type>
+    <Properties>
+      <Name>Floor</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>LastPressed</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+    <Properties>
+      <Name>QueueCount</Name>
+      <DataType>i=6</DataType>
+      <Value>0</Value>
+      <Writeable>true</Writeable>
+    </Properties>
+  </Controllers>
+
+</UnderlyingSystem.Configuration>

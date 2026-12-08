@@ -1,0 +1,32 @@
+###########################
+# UaModeler Project File  #
+# Generated at 08.12.2026 #
+###########################
+
+PROJECTNAME = Elevator
+
+TEMPLATESET = ($TEMPLATES)/net/v2_5/t3/net_server.tt2set
+
+MODELS += ($MODELS)/Opc.Ua.NodeSet2.ua \
+    elevator.ua
+
+VARIABLES+= elevator.ua: Namespace=Elevator; Organization=KFU; 
+
+COLORS = ($MODELS)/Opc.Ua.NodeSet2.ua: #0000ff\
+    elevator.ua: #008000
+
+PROJECTVARIABLES += GenerateDefaultApplication = false \
+    NetFramework = 4.6.1 \
+    ProjectNamespace = Elevator \
+    ProjectOrganization = 
+
+OUTPUTPATH = 
+
+GENERATE += elevator.ua
+
+NODEACCESSINFOROLES += Administrator \
+    SecurityAdmin \
+    ConfigurationAdmin \
+    Operator \
+    Observer
+
