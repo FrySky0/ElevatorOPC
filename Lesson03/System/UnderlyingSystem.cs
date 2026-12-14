@@ -36,6 +36,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using UnifiedAutomation.UaBase;
 using UnifiedAutomation.UaServer;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace YourCompany.GettingStarted
 {
@@ -92,7 +93,7 @@ namespace YourCompany.GettingStarted
             InitBlockAddresses();
             InitPropertyOffsets();
             // start the simulation timer.
-            m_simulationTimer = new Timer(DoSimulation, null, 1000, 1000);
+            m_simulationTimer = new Timer(DoSimulation, null, 1000, 500);
         }
 
         /// <summary>
@@ -451,9 +452,12 @@ namespace YourCompany.GettingStarted
         private void DoSimulation(object state)
         {
 
-            ReadProperties();
-            CalcProperties();
-            WriteProperties();
+            lock (m_lock)
+            {
+                ReadProperties();
+                CalcProperties();
+                WriteProperties();
+            }
 
             //try
             //{
@@ -556,6 +560,12 @@ namespace YourCompany.GettingStarted
         private Queue<int> m_floorQueue = new Queue<int>();
 
         // Адреса объектов и смещения переменных
+
+
+        // Список активных вызовов/назначений этажей (без дублей)
+        private List<int> m_requests = new List<int>();
+
+        // Адреса объектов и смещения переменных
         int Cabin_Addr, Door_Addr, HallBtn_Addr, CabinBtn_Addr;
         int CurrentFloor_Offset, TargetFloor_Offset, Direction_Offset;
         int IsOpen_Offset, DoorTimer_Offset;
@@ -570,6 +580,9 @@ namespace YourCompany.GettingStarted
         int CabinFloor, CabinLastPressed, CabinQueueCount;
 
         int Step = 0;
+        // Отдельно вызовы с этажей и нажатия внутри кабины (без дублей)
+private List<int> m_hallCalls = new List<int>();
+private List<int> m_cabinCalls = new List<int>();
 
         private void InitBlockAddresses()
         {
@@ -612,20 +625,20 @@ namespace YourCompany.GettingStarted
 
         private void ReadProperties()
         {
-            CurrentFloor = Convert.ToInt32(Read(Cabin_Addr, CurrentFloor_Offset));
-            TargetFloor = Convert.ToInt32(Read(Cabin_Addr, TargetFloor_Offset));
-            Direction = Convert.ToInt32(Read(Cabin_Addr, Direction_Offset));
+            CurrentFloor = (int)Read(Cabin_Addr, CurrentFloor_Offset);
+            TargetFloor = (int)Read(Cabin_Addr, TargetFloor_Offset);
+            Direction = (int)Read(Cabin_Addr, Direction_Offset);
 
-            IsOpen = Convert.ToBoolean(Read(Door_Addr, IsOpen_Offset));
-            DoorTimer = Convert.ToInt32(Read(Door_Addr, DoorTimer_Offset));
+            IsOpen = (bool)Read(Door_Addr, IsOpen_Offset);
+            DoorTimer = (int)Read(Door_Addr, DoorTimer_Offset);
 
-            HallFloor = Convert.ToInt32(Read(HallBtn_Addr, HallFloor_Offset));
-            HallLastPressed = Convert.ToInt32(Read(HallBtn_Addr, HallLastPressed_Offset));
-            HallQueueCount = Convert.ToInt32(Read(HallBtn_Addr, HallQueueCount_Offset));
+            HallFloor = (int)Read(HallBtn_Addr, HallFloor_Offset);
+            HallLastPressed = (int)Read(HallBtn_Addr, HallLastPressed_Offset);
+            HallQueueCount = (int)Read(HallBtn_Addr, HallQueueCount_Offset);
 
-            CabinFloor = Convert.ToInt32(Read(CabinBtn_Addr, CabinFloor_Offset));
-            CabinLastPressed = Convert.ToInt32(Read(CabinBtn_Addr, CabinLastPressed_Offset));
-            CabinQueueCount = Convert.ToInt32(Read(CabinBtn_Addr, CabinQueueCount_Offset));
+            CabinFloor = (int)Read(CabinBtn_Addr, CabinFloor_Offset);
+            CabinLastPressed = (int)Read(CabinBtn_Addr, CabinLastPressed_Offset);
+            CabinQueueCount = (int)Read(CabinBtn_Addr, CabinQueueCount_Offset);
         }
 
         private void WriteProperties()
@@ -646,59 +659,175 @@ namespace YourCompany.GettingStarted
             Write(CabinBtn_Addr, CabinQueueCount_Offset, CabinQueueCount);
         }
 
-        private void EnqueueFloor(int floor, ref int lastPressed)
+        private void AddCall(List<int> targetList, int floor, ref int lastPressed)
         {
-            if (floor >= 1 && floor <= 10)
+            if (floor < 1 || floor > 10)
+                return;
+
+            lastPressed = floor;
+
+            // Не добавляем, если лифт уже стоит на этом этаже
+            if (Step == 0 && CurrentFloor == floor)
+                return;
+
+            // Не добавляем, если уже есть в любом из списков
+            if (!m_hallCalls.Contains(floor) && !m_cabinCalls.Contains(floor))
             {
-                lastPressed = floor;
-                if (m_floorQueue.Count == 0 || m_floorQueue.Peek() != floor)
+                targetList.Add(floor);
+            }
+        }
+
+        private int PickNextTargetFloor()
+        {
+            //var allCalls = m_hallCalls.Concat(m_cabinCalls).ToList();
+            //if (Direction == 1) { 
+            //    if (m_hallCalls.Count != 0)
+            //    {
+            //        var above = m_hallCalls.Where(f => f > CurrentFloor).ToList();
+            //        return above.Max();
+            //    }
+            //    else
+            //    {
+            //        if (m_cabinCalls.Count != 0)
+            //        {
+            //            return m_cabinCalls.Where(f => f > CurrentFloor).ToList().Min();
+            //        }
+            //    }
+            //} else if (Direction == -1)
+            //{
+
+            //    var below = allCalls.Where(f => f < CurrentFloor).ToList();
+            //    if (below.Count > 0)
+            //        return below.Max(); // например, 1
+            //}
+            var hallabove = m_hallCalls.Where(f => f > CurrentFloor).ToList();
+            var cabinabove = m_cabinCalls.Where(f => f > CurrentFloor).ToList();
+            var hallbelow = m_hallCalls.Where(f => f < CurrentFloor).ToList();
+            var cabinbelow = m_cabinCalls.Where(f => f < CurrentFloor).ToList();
+            if (cabinbelow.Count > 0 && cabinabove.Count > 0)
+            {
+                return cabinbelow.Max();
+            }
+            if (hallabove.Count>0 && cabinabove.Count > 0)
+            {
+                var allCalls = m_hallCalls.Concat(m_cabinCalls).ToList();
+                return allCalls.Max();
+            }
+            if (hallabove.Count>0 && cabinbelow.Count>0)
+            {
+                return cabinbelow.Max();
+            }
+            if (hallabove.Count>0 && cabinbelow.Count == 0)
+            {
+                return hallabove.Max();
+            }
+            if (hallabove.Count() + cabinbelow.Count() > 0)
+            {
+                var allCalls = m_hallCalls.Concat(m_cabinCalls).ToList();
+                return allCalls.Max();
+            }
+            if (cabinabove.Count() > 0)
+            {
+                return cabinabove.Min();
+            }
+            if (hallbelow.Count() > 0)
+            {
+                return hallbelow.Max();
+            }
+
+
+
+
+
+
+            // Если есть вызовы с этажей и нажатия в кабине — берем самый дальний от текущего этажа,
+            // чтобы сначала доехать до 7-го, а по пути вниз забрать с 5-го
+            //var allCalls = m_hallCalls.Concat(m_cabinCalls).ToList();
+            //if (allCalls.Count == 0)
+            //    return 0;
+
+            //// Сначала смотрим этажи выше текущего, если нет — ниже текущего
+            //var above = allCalls.Where(f => f > CurrentFloor).ToList();
+            //if (above.Count > 0)
+            //    return above.Max(); // например, 7 (а не 5)
+
+            //var below = allCalls.Where(f => f < CurrentFloor).ToList();
+            //if (below.Count > 0)
+            //    return below.Max(); // например, 1
+
+            return 0;
+        }
+
+        private void CheckIntermediateStop()
+        {
+            if (Step != 2 || TargetFloor == 0)
+                return;
+
+            //// Когда едем вниз (Direction == -1), проверяем, нет ли промежуточного вызова с этажа (например, 5)
+            //// между CurrentFloor и TargetFloor
+            //if (Direction == -1)
+            //{
+            //    int intermediateHall = m_cabinCalls
+            //        .Where(f => f < CurrentFloor && f > TargetFloor)
+            //        .OrderByDescending(f => f)
+            //        .FirstOrDefault();
+
+            //    if (intermediateHall > 0)
+            //    {
+            //        TargetFloor = intermediateHall;
+            //    }
+            //}
+            // Когда едем вверх (Direction == 1), проверяем промежуточные вызовы с этажа по пути вверх
+            if (Direction == 1)
+            {
+                int intermediateHall = m_cabinCalls
+                    .Where(f => f > CurrentFloor && f < TargetFloor)
+                    .OrderBy(f => f)
+                    .FirstOrDefault();
+
+                if (intermediateHall > 0)
                 {
-                    m_floorQueue.Enqueue(floor);
+                    TargetFloor = intermediateHall;
                 }
             }
         }
 
         private void CalcProperties()
         {
-            // 1. Обработка новых нажатий с этажной кнопки и кнопки в кабине
             if (HallFloor != 0)
             {
-                EnqueueFloor(HallFloor, ref HallLastPressed);
-                HallFloor = 0; // сбрасываем поле ввода после приема вызова
+                AddCall(m_hallCalls, HallFloor, ref HallLastPressed);
+                HallFloor = 0;
             }
 
             if (CabinFloor != 0)
             {
-                EnqueueFloor(CabinFloor, ref CabinLastPressed);
+                AddCall(m_cabinCalls, CabinFloor, ref CabinLastPressed);
                 CabinFloor = 0;
             }
 
-            HallQueueCount = m_floorQueue.Count;
-            CabinQueueCount = m_floorQueue.Count;
-
-            // 2. Конечный автомат движения лифта
             switch (Step)
             {
-                case 0: // Ожидание вызова из очереди
+                case 0: // Ожидание запроса
                     Direction = 0;
                     DoorTimer = 0;
-                    if (m_floorQueue.Count > 0)
+                    TargetFloor = PickNextTargetFloor();
+
+                    if (TargetFloor != 0)
                     {
-                        TargetFloor = m_floorQueue.Dequeue();
                         Step = 1;
-                    }
-                    else
-                    {
-                        TargetFloor = 0;
                     }
                     break;
 
-                case 1: // Закрытие дверей перед отправкой
+                case 1: // Закрытие дверей
                     IsOpen = false;
                     Step = 2;
                     break;
 
-                case 2: // Движение по этажам (1 этаж в секунду)
+                case 2: // Движение на 1 этаж за такт
+                    TargetFloor = PickNextTargetFloor();
+                    //CheckIntermediateStop();
+
                     if (CurrentFloor < TargetFloor)
                     {
                         Direction = 1;
@@ -709,14 +838,19 @@ namespace YourCompany.GettingStarted
                         Direction = -1;
                         CurrentFloor -= 1;
                     }
-                    else
+
+                    if (CurrentFloor == TargetFloor)
                     {
                         Direction = 0;
+                        // Удаляем текущий этаж из списков вызовов — здесь открываем двери
+                        m_hallCalls.Remove(CurrentFloor);
+                        m_cabinCalls.Remove(CurrentFloor);
+                        DoorTimer = 0;
                         Step = 3;
                     }
                     break;
 
-                case 3: // Прибыли на этаж: открываем двери на 3 секунды
+                case 3: // Открытие дверей (3 секунды)
                     IsOpen = true;
                     if (DoorTimer < 3)
                     {
@@ -726,10 +860,15 @@ namespace YourCompany.GettingStarted
                     {
                         IsOpen = false;
                         DoorTimer = 0;
-                        Step = 0; // возвращаемся к проверке очереди
+                        TargetFloor = 0;
+                        Step = 0;
                     }
                     break;
             }
+
+            int totalPending = m_hallCalls.Count + m_cabinCalls.Count;
+            HallQueueCount = totalPending;
+            CabinQueueCount = totalPending;
         }
     }
 
